@@ -152,6 +152,8 @@
   .promo4h ul{margin:10px 0 0;padding:0;list-style:none;font-size:14px;line-height:1.55;color:#EEF0FF}
   .promo4h li b{color:#fff}
   .tag.tag-4h{border-color:#F3C1CA;background:#FFF8F9}
+  .tag.tag-destacada{border:2px solid var(--coral);box-shadow:0 10px 22px -12px rgba(223,0,36,.55)}
+  .tag .se-busca{color:var(--coral);font-weight:800;margin-right:4px}
   .tag .nuevo{display:inline-block;background:var(--coral);color:#fff;font-size:10px;font-weight:800;letter-spacing:.06em;border-radius:5px;padding:2px 6px;margin-left:6px;vertical-align:2px}
   .turno-box{border:2px dashed #F3C1CA;border-radius:14px;padding:12px 14px;margin:4px 0 14px;background:#fff}
   .turno-box p{margin:0 0 8px;font-size:13px;font-weight:700;color:var(--azul)}
@@ -441,7 +443,7 @@
       <li>🕛 <b>12:00 a 4:00 pm</b> o <b>1:00 a 5:00 pm</b></li>
       <li>📅 Tú eliges los días: <b>3, 4, 5 o 6</b> a la semana</li>
       <li>📍 En <b>TODAS</b> las sucursales</li>
-      <li>👕 Auxiliar de Mostrador, Auxiliar General y Auxiliar de Cocina</li>
+      <li>👕 <b>Auxiliar de Cocina</b>, Auxiliar de Mostrador y Auxiliar General</li>
     </ul>
   </div>
 
@@ -451,6 +453,14 @@
   <div id="pantalla-form">
     <div class="vacantes">
       <p class="section-title">Elige la vacante</p>
+      <label class="tag tag-4h tag-destacada" id="vac-cocina-4h" data-4h="1">
+        <input type="radio" name="vacante" value="Auxiliar de Cocina · 4 horas">
+        <div class="tag-top">
+          <span class="puesto">Auxiliar de Cocina<span class="nuevo">4 HRS</span></span>
+          <span class="precio">$1,219 / SEMANA</span>
+        </div>
+        <div class="desc"><b class="se-busca">¡SE BUSCAN!</b> Turno de 4 horas · desde 3 días a la semana · en todas las sucursales.</div>
+      </label>
       <label class="tag tag-4h" data-4h="1">
         <input type="radio" name="vacante" value="Auxiliar de Mostrador · 4 horas">
         <div class="tag-top">
@@ -463,14 +473,6 @@
         <input type="radio" name="vacante" value="Auxiliar General · 4 horas">
         <div class="tag-top">
           <span class="puesto">Auxiliar General<span class="nuevo">4 HRS</span></span>
-          <span class="precio">$1,219 / SEMANA</span>
-        </div>
-        <div class="desc">Turno de 4 horas · desde 3 días a la semana · en todas las sucursales.</div>
-      </label>
-      <label class="tag tag-4h" data-4h="1">
-        <input type="radio" name="vacante" value="Auxiliar de Cocina · 4 horas">
-        <div class="tag-top">
-          <span class="puesto">Auxiliar de Cocina<span class="nuevo">4 HRS</span></span>
           <span class="precio">$1,219 / SEMANA</span>
         </div>
         <div class="desc">Turno de 4 horas · desde 3 días a la semana · en todas las sucursales.</div>
@@ -784,6 +786,17 @@ document.querySelectorAll('.tag').forEach(tag=>{
     actualizarModoVacante(tag.querySelector('input').value);
   });
 });
+
+// Enlace directo: ?puesto=cocina deja preseleccionada Auxiliar de Cocina 4 horas
+(function(){
+  const p = new URLSearchParams(location.search).get('puesto');
+  if (p && p.toLowerCase().startsWith('cocina')) {
+    window.addEventListener('load', ()=>{
+      const t = document.getElementById('vac-cocina-4h');
+      if (t) { t.click(); t.scrollIntoView({behavior:'smooth', block:'center'}); }
+    });
+  }
+})();
 
 const SUCURSAL_FIJA = {
   'Chofer': 'Todas las sucursales (reparto)',
