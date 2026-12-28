@@ -974,8 +974,7 @@ function renderSucursales(){
     const mapsQuery = encodeURIComponent(`Pescadería Martínez Tijerina ${nombre} Monterrey`);
     let badge;
     if(!activa) badge = '<span class="suc-badge cubierta">Vacantes cubiertas</span>';
-    else if(esMitras) badge = '<span class="suc-badge matriz">Sede matriz</span>';
-    else if(SUCURSALES_URGENTES.includes(nombre)) badge = '<span class="suc-badge urgente">Contratamos ya</span>';
+    else if(esMitras || SUCURSALES_URGENTES.includes(nombre)) badge = '<span class="suc-badge urgente">Contratamos ya</span>';
     else badge = modo4h ? '<span class="suc-badge">Turnos 4 h</span>' : '<span class="suc-badge">Vacantes</span>';
     return `
     <div class="suc-card ${activa ? '' : 'suc-cubierta'}" data-idx="${i}">
