@@ -877,12 +877,10 @@ document.querySelectorAll('.tag').forEach(tag=>{
 const SUCURSAL_FIJA = {
   'Chofer': 'Todas las sucursales (reparto)',
   'Recepcionista': 'Mitras',
-  'Auxiliar Contable': 'Mitras',
-  'Auxiliar de Cocina': 'Mitras'
+  'Auxiliar Contable': 'Mitras'
 };
 const NOTA_VACANTE = {
-  'Chofer': 'Los choferes reparten entre todas las sucursales, así que no necesitas elegir una en particular — tu entrevista sigue siendo en Mitras.',
-  'Auxiliar de Cocina': 'Esta vacante está disponible en Mitras (sede matriz) — no necesitas elegir sucursal.'
+  'Chofer': 'Los choferes reparten entre todas las sucursales, así que no necesitas elegir una en particular — tu entrevista sigue siendo en Mitras.'
 };
 const WHATSAPP_ADMIN = '528114850169';
 const PUESTOS_OFICINA = ['Recepcionista','Auxiliar Contable'];
@@ -942,7 +940,7 @@ function actualizarModoVacante(vacante){
 
 // --- Puestos (tarjetas) ---
 const PUESTOS = {
-  cocina:   { op:{'4h':'Auxiliar de Cocina · 4 horas','8h':'Auxiliar de Cocina'}, det8:'10 am a 6 pm · en Mitras (sede matriz) · prestaciones de ley' },
+  cocina:   { op:{'4h':'Auxiliar de Cocina · 4 horas','8h':'Auxiliar de Cocina'}, det8:'10 am a 6 pm · prestaciones de ley' },
   mostrador:{ op:{'4h':'Auxiliar de Mostrador · 4 horas','8h':'Auxiliar de Mostrador'}, det8:'10 am a 6 pm · prestaciones de ley' },
   recepcion:{ v:'Recepcionista', info:'<b>Recepcionista · $2,800 a la semana</b>Martes a domingo, 8:00 am a 5:00 pm o 9:00 am a 6:00 pm, en nuestras oficinas de Mitras.<br>Buscamos a alguien que sepa usar la computadora y tenga buena actitud para contestar llamadas.' },
   contable: { v:'Auxiliar Contable', info:'<b>Auxiliar Contable · $3,300 a la semana</b>Lunes a sábado, 8:00 am a 5:00 pm o 9:00 am a 6:00 pm, en nuestras oficinas de Mitras.<br>Que estés estudiando o tengas una carrera técnica en contabilidad.' },
