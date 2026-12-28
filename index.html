@@ -638,9 +638,10 @@
     <div class="vacantes" id="admin-whatsapp-panel" style="display:none;padding-top:14px;">
       <div class="recordatorio-docs" style="background:#EAF1F4;">
         <span>💼</span>
-        <div><b id="admin-panel-titulo">Puesto de oficina</b><br>Para este puesto no te registras aquí — escríbenos directo por WhatsApp y con gusto te damos toda la información.</div>
+        <div><b id="admin-panel-titulo">Puesto de oficina</b><br>Para este puesto no te registras aquí — escríbenos directo por WhatsApp a cualquiera de estos números y con gusto te damos toda la información.</div>
       </div>
-      <a class="wa-btn" id="wa-link-admin" href="#" target="_blank" rel="noopener">💬 Escribir por WhatsApp</a>
+      <a class="wa-btn" id="wa-link-admin" href="#" target="_blank" rel="noopener">💬 WhatsApp 81 1485 0169</a>
+      <a class="wa-btn" id="wa-link-admin2" href="#" target="_blank" rel="noopener" style="margin-top:10px">💬 WhatsApp 81 2870 1180</a>
     </div>
   </div>
 
@@ -895,6 +896,7 @@ function actualizarModoVacante(vacante){
     const msg = encodeURIComponent(`Hola, me interesa la vacante de ${vacante} en Martínez Tijerina. ¿Me pueden dar más información?`);
     document.getElementById('admin-panel-titulo').textContent = vacante;
     document.getElementById('wa-link-admin').href = `https://wa.me/${WHATSAPP_ADMIN}?text=${msg}`;
+    document.getElementById('wa-link-admin2').href = `https://wa.me/${WHATSAPP_NUM}?text=${msg}`;
   }
 }
 
