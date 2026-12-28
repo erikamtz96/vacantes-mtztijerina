@@ -163,10 +163,18 @@
   .entrev .e-dir{font-size:14px;color:var(--carbon);line-height:1.4}
   .entrev iframe{display:block;width:100%;height:220px;border:0}
   .entrev .e-btn{display:block;text-align:center;background:var(--azul);color:#fff;font-weight:800;font-size:14px;text-decoration:none;padding:13px}
-  .urgente8h{margin:14px 20px 0;border-radius:16px;background:#FFF1F3;border:2px solid var(--coral);padding:14px 16px;color:var(--carbon)}
-  .urgente8h b.t{display:block;color:var(--coral);font-size:15px;font-weight:900;letter-spacing:.02em;margin-bottom:4px}
-  .urgente8h .sucs{font-weight:800;color:var(--azul)}
-  .suc-badge.urgente{background:var(--coral);color:#fff;}
+  .contrata{margin:14px 20px 0;border-radius:18px;background:#fff;border:1px solid #E3E6F5;padding:18px;box-shadow:0 14px 28px -18px rgba(51,60,145,.45)}
+  .contrata .c-kick{display:inline-block;background:#E7F7EE;color:#137A3E;font-size:11px;font-weight:800;letter-spacing:.08em;border-radius:6px;padding:4px 9px}
+  .contrata .c-tit{font-size:22px;font-weight:900;line-height:1.15;color:var(--azul);margin:10px 0 4px}
+  .contrata .c-tit span{color:var(--coral)}
+  .contrata .c-sub{font-size:14px;color:#5A6670;margin:0 0 12px}
+  .contrata .c-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+  .contrata .c-item{background:#F5F6FC;border-radius:12px;padding:10px 12px;font-size:13px;color:var(--carbon);line-height:1.3}
+  .contrata .c-item b{display:block;font-size:15px;color:var(--azul)}
+  .contrata .c-btn{display:block;text-align:center;background:var(--coral);color:#fff;font-weight:800;font-size:15px;border-radius:12px;padding:13px;text-decoration:none}
+  .grupo{font-size:12px;font-weight:800;letter-spacing:.06em;color:#7A8790;text-transform:uppercase;margin:16px 0 8px 4px}
+  .tag .ya{display:inline-block;background:#E7F7EE;color:#137A3E;font-weight:800;font-size:11px;border-radius:5px;padding:1px 6px;margin-right:4px}
+  .suc-badge.urgente{background:#E7F7EE;color:#137A3E;}
   .tag .nuevo{display:inline-block;background:var(--coral);color:#fff;font-size:10px;font-weight:800;letter-spacing:.06em;border-radius:5px;padding:2px 6px;margin-left:6px;vertical-align:2px}
   .turno-box{border:2px dashed #F3C1CA;border-radius:14px;padding:12px 14px;margin:4px 0 14px;background:#fff}
   .turno-box p{margin:0 0 8px;font-size:13px;font-weight:700;color:var(--azul)}
@@ -472,15 +480,24 @@
 
   <a class="dudas-btn" href="https://wa.me/528128701180?text=Hola%2C%20tengo%20una%20duda%20sobre%20las%20vacantes%20de%20Mart%C3%ADnez%20Tijerina." target="_blank" rel="noopener">💬 ¿Tienes dudas? Escríbenos por WhatsApp</a>
 
-  <div class="urgente8h">
-    <b class="t">¡URGENTE! AUXILIARES DE TIEMPO COMPLETO (8 HORAS)</b>
-    Nos faltan auxiliares en <span class="sucs">San Pedro, Gómez Morín y Loreto</span> · $2,438 a la semana.
+  <div class="contrata">
+    <span class="c-kick">✅ CONTRATACIÓN INMEDIATA</span>
+    <div class="c-tit">Únete a nuestro equipo en <span>San Pedro, Gómez Morín y Loreto</span></div>
+    <p class="c-sub">Buscamos auxiliares de tiempo completo para caja y mostrador.</p>
+    <div class="c-grid">
+      <div class="c-item"><b>$2,438</b>a la semana</div>
+      <div class="c-item"><b>8 horas</b>10:00 a 6:00 pm</div>
+      <div class="c-item"><b>Prestaciones</b>de ley</div>
+      <div class="c-item"><b>1 día</b>de descanso entre semana</div>
+    </div>
+    <a class="c-btn" href="#tag-cajera" onclick="document.getElementById('tag-cajera').click();document.getElementById('tag-cajera').scrollIntoView({behavior:'smooth',block:'center'});return false;">Quiero aplicar ›</a>
   </div>
 
   <!-- PANTALLA 1: FORMULARIO -->
   <div id="pantalla-form">
     <div class="vacantes">
       <p class="section-title">Elige la vacante</p>
+      <p class="grupo">🍳 Cocina</p>
       <label class="tag tag-4h tag-destacada" id="vac-cocina-4h" data-4h="1">
         <input type="radio" name="vacante" value="Auxiliar de Cocina · 4 horas">
         <div class="tag-top">
@@ -497,6 +514,7 @@
         </div>
         <div class="desc">Disponible en Mitras (sede matriz).</div>
       </label>
+      <p class="grupo">💼 Oficinas · Mitras</p>
       <label class="tag tag-oficina" id="tag-recepcion">
         <input type="radio" name="vacante" value="Recepcionista">
         <div class="tag-top">
@@ -513,6 +531,7 @@
         </div>
         <div class="desc">Tiempo completo · lunes a sábado · 8:00 am a 5:00 pm o 9:00 am a 6:00 pm · oficinas de Mitras.<span class="req">Que estés estudiando o tengas una carrera técnica en contabilidad.</span></div>
       </label>
+      <p class="grupo">🐟 Sucursales y reparto</p>
       <label class="tag tag-4h" data-4h="1">
         <input type="radio" name="vacante" value="Auxiliar General · 4 horas">
         <div class="tag-top">
@@ -527,7 +546,7 @@
           <span class="puesto">Auxiliar de Caja</span>
           <span class="precio">$2,438 / SEMANA</span>
         </div>
-        <div class="desc"><b class="se-busca">¡URGENTE!</b> En San Pedro, Gómez Morín y Loreto · 8 horas · atención en caja, cobro y apoyo a clientes.</div>
+        <div class="desc"><span class="ya">Contratación inmediata</span> San Pedro, Gómez Morín y Loreto · 8 horas · atención en caja, cobro y apoyo a clientes.</div>
       </label>
       <label class="tag" id="tag-chofer">
         <input type="radio" name="vacante" value="Chofer">
@@ -551,7 +570,7 @@
           <span class="puesto">Ayudante de Mostrador</span>
           <span class="precio">$2,438 / SEMANA</span>
         </div>
-        <div class="desc"><b class="se-busca">¡URGENTE!</b> En San Pedro, Gómez Morín y Loreto · 8 horas · acomodo, limpieza y apoyo general.</div>
+        <div class="desc"><span class="ya">Contratación inmediata</span> San Pedro, Gómez Morín y Loreto · 8 horas · acomodo, limpieza y apoyo general.</div>
       </label>
       <div class="turno-box" id="turno4h" style="display:none">
         <p>Elige tu turno</p>
@@ -601,6 +620,7 @@
 
     <div class="vacantes" style="padding-top:14px;" id="dias-section">
       <p class="section-title">Elige el día de tu entrevista</p>
+      <p class="hint" style="margin:-6px 0 12px 4px;">Del 30 de diciembre al 4 de enero no hay entrevistas. Te esperamos desde el martes 5 de enero.</p>
       <div id="dias-list" class="dias-row"></div>
     </div>
 
@@ -738,7 +758,9 @@ function generarDias(n){
     dt.setHours(0,0,0,0);
     dt.setDate(dt.getDate()+i);
     i++;
-    if(dt.getDay()!==0) arr.push(dt);
+    const k = fechaKey(dt);
+    const cerrado = k >= '2026-12-30' && k <= '2027-01-04'; // sin entrevistas del 30 dic al 4 ene
+    if(dt.getDay()!==0 && !cerrado) arr.push(dt);
   }
   return arr;
 }
@@ -905,7 +927,7 @@ const SUCURSALES = ["San Pedro","Gómez Morín","Contry Plaza Loreto","San Jeró
 // Sucursales con vacantes abiertas ahora mismo. Las demás se muestran como "cubiertas".
 // Para reabrir una sucursal, solo agrégala aquí de nuevo.
 const SUCURSALES_ACTIVAS = ["San Pedro","Gómez Morín","Contry Plaza Loreto","Mitras"];
-// Sucursales con mayor urgencia de tiempo completo (se marcan como "¡Urgente!")
+// Sucursales con mayor urgencia de tiempo completo (se marcan como "Contratamos ya")
 const SUCURSALES_URGENTES = ["San Pedro","Gómez Morín","Contry Plaza Loreto"];
 let sucursalSeleccionada = '';
 
@@ -918,7 +940,7 @@ function renderSucursales(){
     let badge;
     if(!activa) badge = '<span class="suc-badge cubierta">Vacantes cubiertas</span>';
     else if(esMitras) badge = '<span class="suc-badge matriz">Sede matriz</span>';
-    else if(!modo4h && SUCURSALES_URGENTES.includes(nombre)) badge = '<span class="suc-badge urgente">¡Urgente!</span>';
+    else if(!modo4h && SUCURSALES_URGENTES.includes(nombre)) badge = '<span class="suc-badge urgente">Contratamos ya</span>';
     else badge = modo4h ? '<span class="suc-badge">Turnos 4 h</span>' : '<span class="suc-badge">Vacantes</span>';
     return `
     <div class="suc-card ${activa ? '' : 'suc-cubierta'}" data-idx="${i}">
