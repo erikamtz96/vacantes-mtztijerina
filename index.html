@@ -479,9 +479,14 @@
     #sucursales-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
     #sucursales-list .suc-card{margin:0}
   }
+  body.sin-puesto #suc-section, body.sin-puesto #dias-section, body.sin-puesto #horarios-wrap, body.sin-puesto #form-registro, body.sin-puesto #turno4h, body.sin-puesto #admin-whatsapp-panel{display:none !important}
+  .sigue-hint{display:none;margin:16px 4px 0;font-size:14px;color:#5B6B72;text-align:center;background:#F5F6FC;border-radius:12px;padding:12px}
+  body.sin-puesto .sigue-hint{display:block}
+  .contrata .c-item small{font-size:11px;color:#7A8790}
+  @media (max-width:959px){ .entrev iframe{height:170px} }
 </style>
 </head>
-<body>
+<body class="sin-puesto">
 <div class="wrap">
 <div class="col-info">
   <header>
@@ -501,38 +506,25 @@
     <a class="e-btn" href="https://maps.app.goo.gl/Wnox9T2ddVPanzhe7" target="_blank" rel="noopener">Abrir en Google Maps ›</a>
   </div>
 
-  <div class="promo4h">
-    <span class="p-tag">MEDIO TIEMPO · 4 HORAS</span>
-    <div class="p-precio">$1,219<small>a la semana</small></div>
-    <ul>
-      <li>🕛 <b>12:00 a 4:00 pm</b> o <b>1:00 a 5:00 pm</b></li>
-      <li>📅 Tú eliges los días: <b>3, 4, 5 o 6</b> a la semana</li>
-      <li>📍 En <b>San Pedro, Gómez Morín, Loreto, Misiones, Escobedo, Nía, La Fama y La Rioja</b></li>
-      <li>👕 Solo para <b>Auxiliar de Cocina</b> y <b>Auxiliar de Mostrador y Caja</b></li>
-    </ul>
-  </div>
-
-  <a class="dudas-btn" href="https://wa.me/528128701180?text=Hola%2C%20tengo%20una%20duda%20sobre%20las%20vacantes%20de%20Mart%C3%ADnez%20Tijerina." target="_blank" rel="noopener">💬 ¿Tienes dudas? Escríbenos por WhatsApp</a>
-
   <div class="contrata">
     <span class="c-kick">✅ CONTRATACIÓN INMEDIATA</span>
-    <div class="c-tit">Únete a nuestro equipo en <span>San Pedro, Gómez Morín, Loreto, Misiones, Escobedo, Nía, La Fama y La Rioja</span></div>
-    <p class="c-sub">Buscamos auxiliares de tiempo completo para caja y mostrador.</p>
+    <div class="c-tit">Contratamos en <span>San Pedro, Gómez Morín, Loreto, Misiones, Escobedo, Nía, La Fama y La Rioja</span></div>
     <div class="c-grid">
-      <div class="c-item"><b>$2,438</b>a la semana</div>
-      <div class="c-item"><b>8 horas</b>10:00 a 6:00 pm</div>
+      <div class="c-item"><b>$1,219</b>medio tiempo · 4 horas<br><small>cocina y mostrador</small></div>
+      <div class="c-item"><b>$2,438</b>tiempo completo · 8 horas<br><small>10:00 am a 6:00 pm</small></div>
       <div class="c-item"><b>Prestaciones</b>de ley</div>
-      <div class="c-item"><b>1 día</b>de descanso entre semana</div>
+      <div class="c-item"><b>Hombres y mujeres</b>1 día de descanso entre semana</div>
     </div>
-    <a class="c-btn" href="#" onclick="elegirPuesto('mostrador','8h');return false;">Quiero aplicar ›</a>
+    <a class="c-btn" href="#puestos" onclick="document.getElementById('puestos').scrollIntoView({behavior:'smooth',block:'start'});return false;">Ver puestos ›</a>
   </div>
+  <a class="dudas-btn" href="https://wa.me/528128701180?text=Hola%2C%20tengo%20una%20duda%20sobre%20las%20vacantes%20de%20Mart%C3%ADnez%20Tijerina." target="_blank" rel="noopener">💬 ¿Tienes dudas? Escríbenos por WhatsApp</a>
 
 </div>
 <div class="col-main">
   <!-- PANTALLA 1: FORMULARIO -->
   <div id="pantalla-form">
     <div class="vacantes">
-      <p class="section-title">1. Elige el puesto</p>
+      <p class="section-title" id="puestos">Elige el puesto</p>
       <div class="puestos-grid">
         <button type="button" class="pcard pcard-dest" data-p="cocina">
           <span class="p-ico">🍳</span>
@@ -567,9 +559,10 @@
       </div>
 
       <div class="p-info" id="p-info" style="display:none"></div>
+      <p class="sigue-hint" id="sigue-hint">👆 Elige un puesto para ver sucursales y agendar tu entrevista.</p>
 
       <div id="modalidad" style="display:none">
-        <p class="section-title" style="margin-top:18px">2. ¿Qué horario prefieres?</p>
+        <p class="section-title" style="margin-top:18px">¿Qué horario prefieres?</p>
         <div class="mod-grid">
           <button type="button" class="mod-op" data-mod="4h">
             <span class="m-tit">Medio tiempo · 4 horas</span>
@@ -611,28 +604,12 @@
     </div>
 
 
-    <div class="vacantes" style="padding-top:6px;">
+    <div class="vacantes" style="padding-top:6px;" id="suc-section">
       <p class="section-title" id="sucursal-title">Elige tu sucursal</p>
-      <p class="hint" id="sucursal-subtitle" style="margin:-6px 0 12px 4px;">Por ahora solo hay vacantes en las sucursales marcadas como disponibles.</p>
+      <p class="hint" id="sucursal-subtitle" style="margin:-6px 0 12px 4px;">Estas son las sucursales con vacantes.</p>
       <div id="sucursales-list"></div>
       <div class="campo" id="chofer-nota" style="display:none;background:#EAF1F4;border-radius:12px;padding:12px 14px;margin-top:4px;">
         <span style="font-size:13px;color:var(--azul-oscuro);">Los choferes reparten entre todas las sucursales, así que no necesitas elegir una en particular — tu entrevista sigue siendo en Mitras.</span>
-      </div>
-    </div>
-
-    <div class="info-horario">
-      <span>🗓️</span>
-      <div>
-        <b>Detalles de las vacantes</b>
-        <ul class="info-lista">
-          <li>Entrevistas en la sucursal Mitras (sede matriz)</li>
-          <li>Hombres y mujeres</li>
-          <li>Prestaciones de ley</li>
-          <li>Tiempo completo: 10:00 a 18:00 hrs</li>
-          <li>1 día de descanso entre semana</li>
-          <li><b>Medio tiempo (solo cocina y mostrador):</b> turnos de 4 horas (12:00 a 4:00 pm o 1:00 a 5:00 pm), desde 3 días a la semana · $1,219 a la semana</li>
-          <li>¿Tienes dudas? Pregúntanos por WhatsApp</li>
-        </ul>
       </div>
     </div>
 
@@ -899,8 +876,8 @@ function actualizarModoVacante(vacante){
   modo4h = /· 4 horas$/.test(vacante || '');
   document.getElementById('turno4h').style.display = modo4h ? 'block' : 'none';
   document.getElementById('sucursal-subtitle').textContent = modo4h
-    ? 'Hay vacantes en las sucursales marcadas como disponibles.'
-    : 'Por ahora solo hay vacantes en las sucursales marcadas como disponibles.';
+    ? 'Estas son las sucursales con vacantes.'
+    : 'Estas son las sucursales con vacantes.';
   if(era4h !== modo4h){
     if(sucursalSeleccionada && !SUCURSALES_ACTIVAS.includes(sucursalSeleccionada)) sucursalSeleccionada = '';
     renderSucursales();
@@ -948,6 +925,7 @@ const PUESTOS = {
 };
 let puestoActual = '';
 function marcarVacante(v){
+  document.body.classList.toggle('sin-puesto', !v);
   document.querySelectorAll('input[name=vacante]').forEach(r=>r.checked = (r.value===v));
   actualizarModoVacante(v);
 }
@@ -964,7 +942,7 @@ function elegirPuesto(key, mod){
     modBox.style.display = 'block';
     document.getElementById('mod8-det').textContent = P.det8;
     if(mod){ elegirModalidad(mod); }
-    else { document.querySelectorAll('input[name=vacante]').forEach(r=>r.checked=false); actualizarModoVacante(''); }
+    else { document.querySelectorAll('input[name=vacante]').forEach(r=>r.checked=false); actualizarModoVacante(''); document.body.classList.add('sin-puesto'); }
     modBox.scrollIntoView({behavior:'smooth', block:'start'});
   } else {
     modBox.style.display = 'none';
@@ -990,7 +968,7 @@ let sucursalSeleccionada = '';
 
 function renderSucursales(){
   const cont = document.getElementById('sucursales-list');
-  cont.innerHTML = SUCURSALES.map((nombre, i)=>{
+  cont.innerHTML = SUCURSALES.filter(n=>SUCURSALES_ACTIVAS.includes(n)).map((nombre, i)=>{
     const esMitras = nombre === 'Mitras';
     const activa = SUCURSALES_ACTIVAS.includes(nombre);
     const mapsQuery = encodeURIComponent(`Pescadería Martínez Tijerina ${nombre} Monterrey`);
