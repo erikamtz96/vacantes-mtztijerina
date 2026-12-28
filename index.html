@@ -154,6 +154,19 @@
   .tag.tag-4h{border-color:#F3C1CA;background:#FFF8F9}
   .tag.tag-destacada{border:2px solid var(--coral);box-shadow:0 10px 22px -12px rgba(223,0,36,.55)}
   .tag .se-busca{color:var(--coral);font-weight:800;margin-right:4px}
+  .tag.tag-oficina{border-color:#C9CDEB;background:#F7F8FE}
+  .tag .req{display:block;margin-top:4px;color:var(--azul);font-weight:600}
+  .entrev{margin:18px 20px 0;border-radius:18px;background:#fff;border:3px solid var(--coral);overflow:hidden;box-shadow:0 14px 28px -16px rgba(223,0,36,.5)}
+  .entrev .e-top{padding:16px 18px 12px;text-align:center}
+  .entrev .e-kick{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--coral)}
+  .entrev .e-tit{font-size:26px;font-weight:900;line-height:1.1;color:var(--azul);margin:6px 0}
+  .entrev .e-dir{font-size:14px;color:var(--carbon);line-height:1.4}
+  .entrev iframe{display:block;width:100%;height:220px;border:0}
+  .entrev .e-btn{display:block;text-align:center;background:var(--azul);color:#fff;font-weight:800;font-size:14px;text-decoration:none;padding:13px}
+  .urgente8h{margin:14px 20px 0;border-radius:16px;background:#FFF1F3;border:2px solid var(--coral);padding:14px 16px;color:var(--carbon)}
+  .urgente8h b.t{display:block;color:var(--coral);font-size:15px;font-weight:900;letter-spacing:.02em;margin-bottom:4px}
+  .urgente8h .sucs{font-weight:800;color:var(--azul)}
+  .suc-badge.urgente{background:var(--coral);color:#fff;}
   .tag .nuevo{display:inline-block;background:var(--coral);color:#fff;font-size:10px;font-weight:800;letter-spacing:.06em;border-radius:5px;padding:2px 6px;margin-left:6px;vertical-align:2px}
   .turno-box{border:2px dashed #F3C1CA;border-radius:14px;padding:12px 14px;margin:4px 0 14px;background:#fff}
   .turno-box p{margin:0 0 8px;font-size:13px;font-weight:700;color:var(--azul)}
@@ -436,6 +449,16 @@
     <p>Regístrate en 1 minuto y tu entrevista queda agendada al instante — sin llamadas, sin esperar.</p>
   </header>
 
+  <div class="entrev">
+    <div class="e-top">
+      <div class="e-kick">📍 IMPORTANTE</div>
+      <div class="e-tit">TODAS las entrevistas son en la sucursal Mitras</div>
+      <div class="e-dir"><b>Atoyac #340, Col. Mitras Norte, Monterrey, N.L.</b><br>Aunque la vacante sea en otra sucursal, la entrevista es aquí.</div>
+    </div>
+    <iframe title="Mapa de la sucursal Mitras" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=25.706198299546074,-100.34705302883606&z=16&output=embed"></iframe>
+    <a class="e-btn" href="https://maps.app.goo.gl/Wnox9T2ddVPanzhe7" target="_blank" rel="noopener">Abrir en Google Maps ›</a>
+  </div>
+
   <div class="promo4h">
     <span class="p-tag">NUEVO · TURNOS DE 4 HORAS</span>
     <div class="p-precio">$1,219<small>a la semana</small></div>
@@ -449,6 +472,11 @@
 
   <a class="dudas-btn" href="https://wa.me/528128701180?text=Hola%2C%20tengo%20una%20duda%20sobre%20las%20vacantes%20de%20Mart%C3%ADnez%20Tijerina." target="_blank" rel="noopener">💬 ¿Tienes dudas? Escríbenos por WhatsApp</a>
 
+  <div class="urgente8h">
+    <b class="t">¡URGENTE! AUXILIARES DE TIEMPO COMPLETO (8 HORAS)</b>
+    Nos faltan auxiliares en <span class="sucs">San Pedro, Gómez Morín y Loreto</span> · $2,438 a la semana.
+  </div>
+
   <!-- PANTALLA 1: FORMULARIO -->
   <div id="pantalla-form">
     <div class="vacantes">
@@ -461,13 +489,29 @@
         </div>
         <div class="desc"><b class="se-busca">¡SE BUSCAN!</b> Turno de 4 horas · desde 3 días a la semana · en todas las sucursales.</div>
       </label>
-      <label class="tag tag-4h" data-4h="1">
-        <input type="radio" name="vacante" value="Auxiliar de Mostrador · 4 horas">
+      <label class="tag" id="tag-cocina">
+        <input type="radio" name="vacante" value="Auxiliar de Cocina">
         <div class="tag-top">
-          <span class="puesto">Auxiliar de Mostrador<span class="nuevo">4 HRS</span></span>
-          <span class="precio">$1,219 / SEMANA</span>
+          <span class="puesto">Auxiliar de Cocina</span>
+          <span class="precio">$2,438 / SEMANA</span>
         </div>
-        <div class="desc">Turno de 4 horas · desde 3 días a la semana · en todas las sucursales.</div>
+        <div class="desc">Disponible en Mitras (sede matriz).</div>
+      </label>
+      <label class="tag tag-oficina" id="tag-recepcion">
+        <input type="radio" name="vacante" value="Recepcionista">
+        <div class="tag-top">
+          <span class="puesto">Recepcionista</span>
+          <span class="precio">$2,800 / SEMANA</span>
+        </div>
+        <div class="desc">Tiempo completo · martes a domingo · 8:00 am a 5:00 pm o 9:00 am a 6:00 pm · oficinas de Mitras.<span class="req">Que sepas usar la computadora y tengas buena actitud para contestar llamadas.</span></div>
+      </label>
+      <label class="tag tag-oficina" id="tag-contable">
+        <input type="radio" name="vacante" value="Auxiliar Contable">
+        <div class="tag-top">
+          <span class="puesto">Auxiliar Contable</span>
+          <span class="precio">$3,300 / SEMANA</span>
+        </div>
+        <div class="desc">Tiempo completo · lunes a sábado · 8:00 am a 5:00 pm o 9:00 am a 6:00 pm · oficinas de Mitras.<span class="req">Que estés estudiando o tengas una carrera técnica en contabilidad.</span></div>
       </label>
       <label class="tag tag-4h" data-4h="1">
         <input type="radio" name="vacante" value="Auxiliar General · 4 horas">
@@ -476,6 +520,38 @@
           <span class="precio">$1,219 / SEMANA</span>
         </div>
         <div class="desc">Turno de 4 horas · desde 3 días a la semana · en todas las sucursales.</div>
+      </label>
+      <label class="tag" id="tag-cajera">
+        <input type="radio" name="vacante" value="Auxiliar de Caja">
+        <div class="tag-top">
+          <span class="puesto">Auxiliar de Caja</span>
+          <span class="precio">$2,438 / SEMANA</span>
+        </div>
+        <div class="desc"><b class="se-busca">¡URGENTE!</b> En San Pedro, Gómez Morín y Loreto · 8 horas · atención en caja, cobro y apoyo a clientes.</div>
+      </label>
+      <label class="tag" id="tag-chofer">
+        <input type="radio" name="vacante" value="Chofer">
+        <div class="tag-top">
+          <span class="puesto">Chofer</span>
+          <span class="precio">$2,805 / SEMANA</span>
+        </div>
+        <div class="desc">Reparto y logística entre sucursales · 4 vacantes disponibles.</div>
+      </label>
+      <label class="tag tag-4h" data-4h="1">
+        <input type="radio" name="vacante" value="Auxiliar de Mostrador · 4 horas">
+        <div class="tag-top">
+          <span class="puesto">Auxiliar de Mostrador<span class="nuevo">4 HRS</span></span>
+          <span class="precio">$1,219 / SEMANA</span>
+        </div>
+        <div class="desc">Turno de 4 horas · desde 3 días a la semana · en todas las sucursales.</div>
+      </label>
+      <label class="tag" id="tag-general">
+        <input type="radio" name="vacante" value="Ayudante de Mostrador">
+        <div class="tag-top">
+          <span class="puesto">Ayudante de Mostrador</span>
+          <span class="precio">$2,438 / SEMANA</span>
+        </div>
+        <div class="desc"><b class="se-busca">¡URGENTE!</b> En San Pedro, Gómez Morín y Loreto · 8 horas · acomodo, limpieza y apoyo general.</div>
       </label>
       <div class="turno-box" id="turno4h" style="display:none">
         <p>Elige tu turno</p>
@@ -491,47 +567,6 @@
           <button type="button" class="op-chip" data-dias="6">6 días</button>
         </div>
       </div>
-      <p class="section-title" style="margin-top:6px">Tiempo completo</p>
-      <label class="tag" id="tag-cajera">
-        <input type="radio" name="vacante" value="Auxiliar de Caja">
-        <div class="tag-top">
-          <span class="puesto">Auxiliar de Caja</span>
-          <span class="precio">$2,438 / SEMANA</span>
-        </div>
-        <div class="desc">Atención en caja, cobro y apoyo a clientes en piso de venta.</div>
-      </label>
-      <label class="tag" id="tag-general">
-        <input type="radio" name="vacante" value="Ayudante de Mostrador">
-        <div class="tag-top">
-          <span class="puesto">Ayudante de Mostrador</span>
-          <span class="precio">$2,438 / SEMANA</span>
-        </div>
-        <div class="desc">Acomodo, limpieza y apoyo general en la pescadería.</div>
-      </label>
-      <label class="tag" id="tag-cocina">
-        <input type="radio" name="vacante" value="Auxiliar de Cocina">
-        <div class="tag-top">
-          <span class="puesto">Auxiliar de Cocina</span>
-          <span class="precio">$2,438 / SEMANA</span>
-        </div>
-        <div class="desc">Disponible en Mitras (sede matriz).</div>
-      </label>
-      <label class="tag" id="tag-chofer">
-        <input type="radio" name="vacante" value="Chofer">
-        <div class="tag-top">
-          <span class="puesto">Chofer</span>
-          <span class="precio">$2,805 / SEMANA</span>
-        </div>
-        <div class="desc">Reparto y logística entre sucursales · 4 vacantes disponibles.</div>
-      </label>
-      <label class="tag" id="tag-admin">
-        <input type="radio" name="vacante" value="Puesto Administrativo">
-        <div class="tag-top">
-          <span class="puesto">Puesto Administrativo</span>
-          <span class="precio">SEGÚN PUESTO</span>
-        </div>
-        <div class="desc">Auxiliar Contable, Contadora · Requiere licenciatura terminada · Disponible en nuestras oficinas corporativas (Mitras).</div>
-      </label>
     </div>
 
     <div class="aviso-mitras">
@@ -603,7 +638,7 @@
     <div class="vacantes" id="admin-whatsapp-panel" style="display:none;padding-top:14px;">
       <div class="recordatorio-docs" style="background:#EAF1F4;">
         <span>💼</span>
-        <div><b>Puesto Administrativo</b><br>Para este puesto no te registras aquí — escríbenos directo por WhatsApp y con gusto te damos toda la información.</div>
+        <div><b id="admin-panel-titulo">Puesto de oficina</b><br>Para este puesto no te registras aquí — escríbenos directo por WhatsApp y con gusto te damos toda la información.</div>
       </div>
       <a class="wa-btn" id="wa-link-admin" href="#" target="_blank" rel="noopener">💬 Escribir por WhatsApp</a>
     </div>
@@ -800,15 +835,16 @@ document.querySelectorAll('.tag').forEach(tag=>{
 
 const SUCURSAL_FIJA = {
   'Chofer': 'Todas las sucursales (reparto)',
-  'Puesto Administrativo': 'Mitras',
+  'Recepcionista': 'Mitras',
+  'Auxiliar Contable': 'Mitras',
   'Auxiliar de Cocina': 'Mitras'
 };
 const NOTA_VACANTE = {
   'Chofer': 'Los choferes reparten entre todas las sucursales, así que no necesitas elegir una en particular — tu entrevista sigue siendo en Mitras.',
-  'Puesto Administrativo': 'Este puesto es en nuestras oficinas corporativas, en Mitras — no necesitas elegir sucursal.',
   'Auxiliar de Cocina': 'Esta vacante está disponible en Mitras (sede matriz) — no necesitas elegir sucursal.'
 };
 const WHATSAPP_ADMIN = '528114850169';
+const PUESTOS_OFICINA = ['Recepcionista','Auxiliar Contable'];
 
 let modo4h = false, turno4h = '', dias4h = '';
 document.querySelectorAll('#turno-chips .op-chip').forEach(b=>b.addEventListener('click',()=>{
@@ -835,7 +871,7 @@ function actualizarModoVacante(vacante){
       if(c) c.classList.add('selected');
     }
   }
-  const esAdmin = vacante === 'Puesto Administrativo';
+  const esAdmin = PUESTOS_OFICINA.includes(vacante);
   const fija = SUCURSAL_FIJA[vacante];
   const notaBox = document.getElementById('chofer-nota');
   document.getElementById('sucursales-list').style.display = fija ? 'none' : 'block';
@@ -850,22 +886,25 @@ function actualizarModoVacante(vacante){
     sucursalSeleccionada = '';
   }
 
-  // Puesto Administrativo: no se agenda aquí, se desvía a WhatsApp
+  // Puestos de oficina (Recepcionista, Auxiliar Contable): no se agenda aquí, se desvía a WhatsApp
   document.getElementById('dias-section').style.display = esAdmin ? 'none' : 'block';
   document.getElementById('horarios-wrap').style.display = esAdmin ? 'none' : 'block';
   document.getElementById('form-registro').style.display = esAdmin ? 'none' : 'block';
   document.getElementById('admin-whatsapp-panel').style.display = esAdmin ? 'block' : 'none';
   if(esAdmin){
-    const msg = encodeURIComponent('Hola, me interesa el puesto administrativo en Martínez Tijerina. ¿Me pueden dar más información?');
+    const msg = encodeURIComponent(`Hola, me interesa la vacante de ${vacante} en Martínez Tijerina. ¿Me pueden dar más información?`);
+    document.getElementById('admin-panel-titulo').textContent = vacante;
     document.getElementById('wa-link-admin').href = `https://wa.me/${WHATSAPP_ADMIN}?text=${msg}`;
   }
 }
 
 // --- Sucursales ---
-const SUCURSALES = ["San Jerónimo","Anáhuac","Lindavista","Brisas","Misiones","Valle de Cumbres","Escobedo Plaza Nía","Cumbres","Forum Cumbres","Cumbres Elite","Contry Plaza Loreto","Escobedo Citadina","Puentes","Gómez Morín","Roma","La Fama","La Rioja","San Pedro","Mitras"];
+const SUCURSALES = ["San Pedro","Gómez Morín","Contry Plaza Loreto","San Jerónimo","Anáhuac","Lindavista","Brisas","Misiones","Valle de Cumbres","Escobedo Plaza Nía","Cumbres","Forum Cumbres","Cumbres Elite","Escobedo Citadina","Puentes","Roma","La Fama","La Rioja","Mitras"];
 // Sucursales con vacantes abiertas ahora mismo. Las demás se muestran como "cubiertas".
 // Para reabrir una sucursal, solo agrégala aquí de nuevo.
-const SUCURSALES_ACTIVAS = ["La Fama","Mitras","San Pedro","La Rioja","Escobedo Citadina","Escobedo Plaza Nía"];
+const SUCURSALES_ACTIVAS = ["San Pedro","Gómez Morín","Contry Plaza Loreto","Mitras"];
+// Sucursales con mayor urgencia de tiempo completo (se marcan como "¡Urgente!")
+const SUCURSALES_URGENTES = ["San Pedro","Gómez Morín","Contry Plaza Loreto"];
 let sucursalSeleccionada = '';
 
 function renderSucursales(){
@@ -877,7 +916,8 @@ function renderSucursales(){
     let badge;
     if(!activa) badge = '<span class="suc-badge cubierta">Vacantes cubiertas</span>';
     else if(esMitras) badge = '<span class="suc-badge matriz">Sede matriz</span>';
-    else badge = modo4h ? '<span class="suc-badge">Turnos 4 h</span>' : '<span class="suc-badge">3 vacantes</span>';
+    else if(!modo4h && SUCURSALES_URGENTES.includes(nombre)) badge = '<span class="suc-badge urgente">¡Urgente!</span>';
+    else badge = modo4h ? '<span class="suc-badge">Turnos 4 h</span>' : '<span class="suc-badge">Vacantes</span>';
     return `
     <div class="suc-card ${activa ? '' : 'suc-cubierta'}" data-idx="${i}">
       <div class="suc-top" data-select="${activa ? i : ''}">
