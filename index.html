@@ -6,7 +6,7 @@
 <meta name="description" content="Vacantes en Martínez Tijerina: cocina, mostrador y caja, recepción, contabilidad y chofer. Agenda tu entrevista en 1 minuto.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Únete al equipo de Martínez Tijerina · Turnos de 4 horas">
-<meta property="og:description" content="Turnos de 4 horas: 12:00 a 4:00 pm o 1:00 a 5:00 pm, desde 3 días a la semana, en todas las sucursales. $1,219 a la semana.">
+<meta property="og:description" content="Turnos de 4 horas: 12:00 a 4:00 pm o 1:00 a 5:00 pm, desde 3 días a la semana, en varias sucursales. $1,219 a la semana.">
 <meta property="og:url" content="https://erikamtz96.github.io/vacantes-mtztijerina/">
 <meta property="og:image" content="https://erikamtz96.github.io/vacantes-mtztijerina/vacantes-navidad.png">
 <meta property="og:image:width" content="1200">
@@ -507,7 +507,7 @@
     <ul>
       <li>🕛 <b>12:00 a 4:00 pm</b> o <b>1:00 a 5:00 pm</b></li>
       <li>📅 Tú eliges los días: <b>3, 4, 5 o 6</b> a la semana</li>
-      <li>📍 En <b>TODAS</b> las sucursales</li>
+      <li>📍 En <b>San Pedro, Gómez Morín, Loreto, Misiones, Escobedo, Nía, La Fama y La Rioja</b></li>
       <li>👕 Solo para <b>Auxiliar de Cocina</b> y <b>Auxiliar de Mostrador y Caja</b></li>
     </ul>
   </div>
@@ -516,7 +516,7 @@
 
   <div class="contrata">
     <span class="c-kick">✅ CONTRATACIÓN INMEDIATA</span>
-    <div class="c-tit">Únete a nuestro equipo en <span>San Pedro, Gómez Morín y Loreto</span></div>
+    <div class="c-tit">Únete a nuestro equipo en <span>San Pedro, Gómez Morín, Loreto, Misiones, Escobedo, Nía, La Fama y La Rioja</span></div>
     <p class="c-sub">Buscamos auxiliares de tiempo completo para caja y mostrador.</p>
     <div class="c-grid">
       <div class="c-item"><b>$2,438</b>a la semana</div>
@@ -574,7 +574,7 @@
           <button type="button" class="mod-op" data-mod="4h">
             <span class="m-tit">Medio tiempo · 4 horas</span>
             <span class="m-pre">$1,219 <small>/ semana</small></span>
-            <span class="m-det">12 a 4 pm o 1 a 5 pm · tú eliges de 3 a 6 días · en todas las sucursales</span>
+            <span class="m-det">12 a 4 pm o 1 a 5 pm · tú eliges de 3 a 6 días</span>
           </button>
           <button type="button" class="mod-op" data-mod="8h">
             <span class="m-tit">Tiempo completo · 8 horas</span>
@@ -630,7 +630,7 @@
           <li>Prestaciones de ley</li>
           <li>Tiempo completo: 10:00 a 18:00 hrs</li>
           <li>1 día de descanso entre semana</li>
-          <li><b>Medio tiempo (solo cocina y mostrador):</b> turnos de 4 horas (12:00 a 4:00 pm o 1:00 a 5:00 pm), desde 3 días a la semana, en todas las sucursales · $1,219 a la semana</li>
+          <li><b>Medio tiempo (solo cocina y mostrador):</b> turnos de 4 horas (12:00 a 4:00 pm o 1:00 a 5:00 pm), desde 3 días a la semana · $1,219 a la semana</li>
           <li>¿Tienes dudas? Pregúntanos por WhatsApp</li>
         </ul>
       </div>
@@ -901,10 +901,10 @@ function actualizarModoVacante(vacante){
   modo4h = /· 4 horas$/.test(vacante || '');
   document.getElementById('turno4h').style.display = modo4h ? 'block' : 'none';
   document.getElementById('sucursal-subtitle').textContent = modo4h
-    ? 'Los turnos de 4 horas están disponibles en todas las sucursales.'
+    ? 'Hay vacantes en las sucursales marcadas como disponibles.'
     : 'Por ahora solo hay vacantes en las sucursales marcadas como disponibles.';
   if(era4h !== modo4h){
-    if(sucursalSeleccionada && !modo4h && !SUCURSALES_ACTIVAS.includes(sucursalSeleccionada)) sucursalSeleccionada = '';
+    if(sucursalSeleccionada && !SUCURSALES_ACTIVAS.includes(sucursalSeleccionada)) sucursalSeleccionada = '';
     renderSucursales();
     if(sucursalSeleccionada){
       const i = SUCURSALES.indexOf(sucursalSeleccionada);
@@ -943,7 +943,7 @@ function actualizarModoVacante(vacante){
 // --- Puestos (tarjetas) ---
 const PUESTOS = {
   cocina:   { op:{'4h':'Auxiliar de Cocina · 4 horas','8h':'Auxiliar de Cocina'}, det8:'10 am a 6 pm · en Mitras (sede matriz) · prestaciones de ley' },
-  mostrador:{ op:{'4h':'Auxiliar de Mostrador · 4 horas','8h':'Auxiliar de Mostrador'}, det8:'10 am a 6 pm · San Pedro, Gómez Morín y Loreto · prestaciones de ley' },
+  mostrador:{ op:{'4h':'Auxiliar de Mostrador · 4 horas','8h':'Auxiliar de Mostrador'}, det8:'10 am a 6 pm · prestaciones de ley' },
   recepcion:{ v:'Recepcionista', info:'<b>Recepcionista · $2,800 a la semana</b>Martes a domingo, 8:00 am a 5:00 pm o 9:00 am a 6:00 pm, en nuestras oficinas de Mitras.<br>Buscamos a alguien que sepa usar la computadora y tenga buena actitud para contestar llamadas.' },
   contable: { v:'Auxiliar Contable', info:'<b>Auxiliar Contable · $3,300 a la semana</b>Lunes a sábado, 8:00 am a 5:00 pm o 9:00 am a 6:00 pm, en nuestras oficinas de Mitras.<br>Que estés estudiando o tengas una carrera técnica en contabilidad.' },
   chofer:   { v:'Chofer', info:'<b>Chofer · $2,805 a la semana</b>Reparto y logística entre sucursales, tiempo completo. 4 vacantes disponibles.' }
@@ -982,24 +982,24 @@ document.querySelectorAll('.pcard').forEach(c=>c.addEventListener('click', ()=>e
 document.querySelectorAll('.mod-op').forEach(b=>b.addEventListener('click', ()=>elegirModalidad(b.dataset.mod)));
 
 // --- Sucursales ---
-const SUCURSALES = ["San Pedro","Gómez Morín","Contry Plaza Loreto","San Jerónimo","Anáhuac","Lindavista","Brisas","Misiones","Valle de Cumbres","Escobedo Plaza Nía","Cumbres","Forum Cumbres","Cumbres Elite","Escobedo Citadina","Puentes","Roma","La Fama","La Rioja","Mitras"];
+const SUCURSALES = ["San Pedro","Gómez Morín","Contry Plaza Loreto","Misiones","Escobedo Citadina","Escobedo Plaza Nía","La Fama","La Rioja","Mitras","San Jerónimo","Anáhuac","Lindavista","Brisas","Valle de Cumbres","Cumbres","Forum Cumbres","Cumbres Elite","Puentes","Roma"];
 // Sucursales con vacantes abiertas ahora mismo. Las demás se muestran como "cubiertas".
 // Para reabrir una sucursal, solo agrégala aquí de nuevo.
-const SUCURSALES_ACTIVAS = ["San Pedro","Gómez Morín","Contry Plaza Loreto","Mitras"];
+const SUCURSALES_ACTIVAS = ["San Pedro","Gómez Morín","Contry Plaza Loreto","Misiones","Escobedo Citadina","Escobedo Plaza Nía","La Fama","La Rioja","Mitras"];
 // Sucursales con mayor urgencia de tiempo completo (se marcan como "Contratamos ya")
-const SUCURSALES_URGENTES = ["San Pedro","Gómez Morín","Contry Plaza Loreto"];
+const SUCURSALES_URGENTES = ["San Pedro","Gómez Morín","Contry Plaza Loreto","Misiones","Escobedo Citadina","Escobedo Plaza Nía","La Fama","La Rioja"];
 let sucursalSeleccionada = '';
 
 function renderSucursales(){
   const cont = document.getElementById('sucursales-list');
   cont.innerHTML = SUCURSALES.map((nombre, i)=>{
     const esMitras = nombre === 'Mitras';
-    const activa = modo4h || SUCURSALES_ACTIVAS.includes(nombre);
+    const activa = SUCURSALES_ACTIVAS.includes(nombre);
     const mapsQuery = encodeURIComponent(`Pescadería Martínez Tijerina ${nombre} Monterrey`);
     let badge;
     if(!activa) badge = '<span class="suc-badge cubierta">Vacantes cubiertas</span>';
     else if(esMitras) badge = '<span class="suc-badge matriz">Sede matriz</span>';
-    else if(!modo4h && SUCURSALES_URGENTES.includes(nombre)) badge = '<span class="suc-badge urgente">Contratamos ya</span>';
+    else if(SUCURSALES_URGENTES.includes(nombre)) badge = '<span class="suc-badge urgente">Contratamos ya</span>';
     else badge = modo4h ? '<span class="suc-badge">Turnos 4 h</span>' : '<span class="suc-badge">Vacantes</span>';
     return `
     <div class="suc-card ${activa ? '' : 'suc-cubierta'}" data-idx="${i}">
