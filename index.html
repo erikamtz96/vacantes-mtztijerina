@@ -615,7 +615,7 @@
 
     <div class="vacantes" style="padding-top:14px;" id="dias-section">
       <p class="section-title">Elige el día de tu entrevista</p>
-      <p class="hint" style="margin:-6px 0 12px 4px;">Del 30 de diciembre al 4 de enero no hay entrevistas. Te esperamos desde el martes 5 de enero.</p>
+      <p class="hint" id="dias-hint" style="margin:-6px 0 12px 4px;">Del 30 de diciembre al 4 de enero no hay entrevistas. Te esperamos desde el martes 5 de enero.</p>
       <div id="dias-list" class="dias-row"></div>
     </div>
 
@@ -746,17 +746,29 @@ let diasDisponibles = [];
 let diaSeleccionado = null;
 let horaSeleccionada = null;
 
+const ABIERTO_COCINA = ['2026-12-30','2026-12-31','2027-01-01']; // Cocina: entrevistas extra (Erika 30 dic)
+function esPuestoCocina(){ const r=document.querySelector('input[name=vacante]:checked'); return !!(r && /Cocina/.test(r.value)); }
+function horasDe(d){
+  const hoy = new Date(); hoy.setHours(0,0,0,0);
+  if(fechaKey(d)!==fechaKey(hoy)) return HORAS;
+  const ahora = new Date(); const lim = ahora.getHours()*60+ahora.getMinutes()+15;
+  return HORAS.filter(h=>{ const [hh,mm]=h.split(':').map(Number); return hh*60+mm > lim; });
+}
 function generarDias(n){
   const arr=[];
-  let i=1;
+  const cocina = esPuestoCocina();
+  let i = cocina ? 0 : 1;
   while(arr.length<n){
     const dt = new Date();
     dt.setHours(0,0,0,0);
     dt.setDate(dt.getDate()+i);
     i++;
     const k = fechaKey(dt);
-    const cerrado = k >= '2026-12-30' && k <= '2027-01-04'; // sin entrevistas del 30 dic al 4 ene
+    let cerrado = k >= '2026-12-30' && k <= '2027-01-04'; // sin entrevistas del 30 dic al 4 ene
+    if(cocina && ABIERTO_COCINA.includes(k)) cerrado = false;
+    if(i===1 && horasDe(dt).length===0) cerrado = true; // hoy ya sin horarios
     if(dt.getDay()!==0 && !cerrado) arr.push(dt);
+    if(i>60) break;
   }
   return arr;
 }
@@ -772,7 +784,7 @@ function renderDias(){
   cont.innerHTML = diasDisponibles.map((d,i)=>{
     const key = fechaKey(d);
     const ocupadas = (slotsCache[key] || []).length;
-    const lleno = ocupadas >= HORAS.length;
+    const lleno = horasDe(d).every(h=>(slotsCache[key]||[]).includes(h));
     const sel = diaSeleccionado && fechaKey(diaSeleccionado)===key;
     return `<button type="button" class="dia-chip ${lleno?'lleno':''} ${sel?'selected':''}" data-idx="${i}" ${lleno?'disabled':''}>
       <span class="dia-nombre">${DIAS_CORTOS[d.getDay()]}</span>
@@ -800,7 +812,7 @@ function renderHorarios(){
   }
   const key = fechaKey(diaSeleccionado);
   const ocupadas = slotsCache[key] || [];
-  wrap.innerHTML = HORAS.map(h=>{
+  wrap.innerHTML = horasDe(diaSeleccionado).map(h=>{
     const ocupada = ocupadas.includes(h);
     const sel = horaSeleccionada===h;
     return `<button type="button" class="hora-chip ${ocupada?'ocupada':''} ${sel?'selected':''}" data-hora="${h}" ${ocupada?'disabled':''}>${h}</button>`;
@@ -924,10 +936,21 @@ const PUESTOS = {
   chofer:   { v:'Chofer', info:'<b>Chofer · $2,805 a la semana</b>Reparto y logística entre sucursales, tiempo completo. 4 vacantes disponibles.' }
 };
 let puestoActual = '';
+function refrescarDias(){
+  if(typeof slotsCache==='undefined' || !slotsCache) return;
+  diasDisponibles = generarDias(10);
+  if(diaSeleccionado && !diasDisponibles.some(d=>fechaKey(d)===fechaKey(diaSeleccionado))){ diaSeleccionado=null; horaSeleccionada=null; }
+  renderDias(); renderHorarios();
+  const hint=document.getElementById('dias-hint');
+  if(hint) hint.textContent = esPuestoCocina()
+    ? '¡Para Cocina abrimos entrevistas el 30 y 31 de diciembre y el 1 de enero! Después, desde el martes 5 de enero.'
+    : 'Del 30 de diciembre al 4 de enero no hay entrevistas. Te esperamos desde el martes 5 de enero.';
+}
 function marcarVacante(v){
   document.body.classList.toggle('sin-puesto', !v);
   document.querySelectorAll('input[name=vacante]').forEach(r=>r.checked = (r.value===v));
   actualizarModoVacante(v);
+  refrescarDias();
 }
 function elegirPuesto(key, mod){
   puestoActual = key;
