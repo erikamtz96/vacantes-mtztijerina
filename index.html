@@ -746,7 +746,7 @@ let diasDisponibles = [];
 let diaSeleccionado = null;
 let horaSeleccionada = null;
 
-const ABIERTO_COCINA = ['2026-12-30','2026-12-31','2027-01-01']; // Cocina: entrevistas extra (Erika 30 dic)
+const ABIERTO_COCINA = ['2026-12-31','2027-01-02','2027-01-04']; // Cocina: entrevistas extra (Erika 30 dic)
 function esPuestoCocina(){ const r=document.querySelector('input[name=vacante]:checked'); return !!(r && /Cocina/.test(r.value)); }
 function horasDe(d){
   const hoy = new Date(); hoy.setHours(0,0,0,0);
@@ -943,7 +943,7 @@ function refrescarDias(){
   renderDias(); renderHorarios();
   const hint=document.getElementById('dias-hint');
   if(hint) hint.textContent = esPuestoCocina()
-    ? '¡Para Cocina abrimos entrevistas el 30 y 31 de diciembre y el 1 de enero! Después, desde el martes 5 de enero.'
+    ? '¡Para Cocina hay entrevistas desde mañana! El 1 de enero y los domingos no hay entrevistas.'
     : 'Del 30 de diciembre al 4 de enero no hay entrevistas. Te esperamos desde el martes 5 de enero.';
 }
 function marcarVacante(v){
